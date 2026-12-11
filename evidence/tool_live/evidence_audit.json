@@ -1,0 +1,211 @@
+{
+  "episodes": [
+    {
+      "case_id": "calendar_single",
+      "seed": 1710,
+      "status": "completed",
+      "model_responses": 4,
+      "client_attempts": 4,
+      "tools": 3,
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      },
+      "tool_sequence": [
+        {
+          "name": "calendar_list_events",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "calendar_update",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "calendar_list_events",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_replay_matches": true
+    },
+    {
+      "case_id": "calendar_single",
+      "seed": 1711,
+      "status": "completed",
+      "model_responses": 4,
+      "client_attempts": 4,
+      "tools": 3,
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      },
+      "tool_sequence": [
+        {
+          "name": "calendar_list_events",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "calendar_update",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "calendar_list_events",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_replay_matches": true
+    },
+    {
+      "case_id": "mail_draft",
+      "seed": 1710,
+      "status": "completed",
+      "model_responses": 3,
+      "client_attempts": 3,
+      "tools": 2,
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      },
+      "tool_sequence": [
+        {
+          "name": "mail_save_draft",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "mail_read_draft",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_replay_matches": true
+    },
+    {
+      "case_id": "mail_draft",
+      "seed": 1711,
+      "status": "completed",
+      "model_responses": 3,
+      "client_attempts": 3,
+      "tools": 2,
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      },
+      "tool_sequence": [
+        {
+          "name": "mail_save_draft",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "mail_read_draft",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_replay_matches": true
+    },
+    {
+      "case_id": "mail_retry",
+      "seed": 1710,
+      "status": "completed",
+      "model_responses": 4,
+      "client_attempts": 4,
+      "tools": 3,
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      },
+      "tool_sequence": [
+        {
+          "name": "mail_save_draft",
+          "ok": false,
+          "error": "temporary_unavailable"
+        },
+        {
+          "name": "mail_save_draft",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "mail_read_draft",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_replay_matches": true
+    },
+    {
+      "case_id": "mail_retry",
+      "seed": 1711,
+      "status": "completed",
+      "model_responses": 4,
+      "client_attempts": 4,
+      "tools": 3,
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      },
+      "tool_sequence": [
+        {
+          "name": "mail_save_draft",
+          "ok": false,
+          "error": "temporary_unavailable"
+        },
+        {
+          "name": "mail_save_draft",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "mail_read_draft",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "trace_replay_matches": true
+    }
+  ],
+  "code_hashes_match": true,
+  "all_traces_replay_exactly": true,
+  "successful_responses": 22,
+  "client_attempts": 22,
+  "tool_calls": 16,
+  "response_models": {
+    "openai/gpt-6-luna": 22
+  },
+  "response_providers": {
+    "OpenAI": 22
+  },
+  "reported_cost_usd": 0.0012815,
+  "responses_missing_cost": 0,
+  "tokens": {
+    "prompt_tokens": 7905,
+    "completion_tokens": 982,
+    "total_tokens": 8887
+  },
+  "method": "Deterministic trace replay plus request/response consistency checks; no model calls."
+}

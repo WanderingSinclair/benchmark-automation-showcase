@@ -1,0 +1,91 @@
+{
+  "mode": "live",
+  "runner_exit_code": 0,
+  "episodes_recorded": 6,
+  "valid_episodes": 6,
+  "invalid_episodes": 0,
+  "state_only_passed": 6,
+  "state_and_trace_passed": 6,
+  "state_only_false_accepts_relative_to_contract": [],
+  "live_inference": true,
+  "per_episode": [
+    {
+      "case_id": "calendar_single",
+      "seed": 1710,
+      "variant": "live",
+      "status": "completed",
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      }
+    },
+    {
+      "case_id": "calendar_single",
+      "seed": 1711,
+      "variant": "live",
+      "status": "completed",
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      }
+    },
+    {
+      "case_id": "mail_draft",
+      "seed": 1710,
+      "variant": "live",
+      "status": "completed",
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      }
+    },
+    {
+      "case_id": "mail_draft",
+      "seed": 1711,
+      "variant": "live",
+      "status": "completed",
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      }
+    },
+    {
+      "case_id": "mail_retry",
+      "seed": 1710,
+      "variant": "live",
+      "status": "completed",
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      }
+    },
+    {
+      "case_id": "mail_retry",
+      "seed": 1711,
+      "variant": "live",
+      "status": "completed",
+      "scores": {
+        "valid_run": true,
+        "state_correct": true,
+        "trace_correct": true,
+        "state_only": true,
+        "state_and_trace": true
+      }
+    }
+  ]
+}

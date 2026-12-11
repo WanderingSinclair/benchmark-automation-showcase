@@ -1,0 +1,2 @@
+braintrust==0.55.0
+jsonschema==4.26.0

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+tool_simulation/tool_runs/
+feedback_pipeline/runs/
+feedback_pipeline/PLAN.json
+feedback_pipeline/generator_request_preview.json
+verification_logs/

@@ -1,0 +1,46 @@
+{
+  "evidence_status": "Transcribed historical project summaries; complete A/B/C raw drafts and votes were not available for reaggregation.",
+  "metric": "tasks with all candidates classified correctly",
+  "rows": [
+    {
+      "dataset": "MRBench",
+      "tasks": 30,
+      "candidates_per_task": 2,
+      "A": 20,
+      "B": 19,
+      "C": 19
+    },
+    {
+      "dataset": "JudgeBench",
+      "tasks": 30,
+      "candidates_per_task": 2,
+      "A": 21,
+      "B": 21,
+      "C": 20
+    },
+    {
+      "dataset": "VerifierBench",
+      "tasks": 28,
+      "candidates_per_task": 2,
+      "A": 23,
+      "B": 24,
+      "C": 23
+    },
+    {
+      "dataset": "Private batch 11",
+      "tasks": 11,
+      "candidates_per_task": 5,
+      "A": 7,
+      "B": 7,
+      "C": 6
+    },
+    {
+      "dataset": "Private batch 6",
+      "tasks": 6,
+      "candidates_per_task": 4,
+      "A": 4,
+      "B": 3,
+      "C": 4
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "new_model_requests": 0,
+  "checks": [
+    {
+      "check": "tool_unit_tests",
+      "passed": true
+    },
+    {
+      "check": "feedback_unit_tests",
+      "passed": true
+    },
+    {
+      "check": "recorded_trace_replay",
+      "passed": true
+    },
+    {
+      "check": "offline_tools",
+      "passed": true
+    },
+    {
+      "check": "offline_feedback",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "date": "2026-12-11",
+  "unit_tests_passed": 42,
+  "live_episodes_replayed": 6,
+  "public_feedback_fixture": "synthetic; no live run",
+  "report_pages": 6
+}

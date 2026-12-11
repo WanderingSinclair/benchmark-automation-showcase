@@ -1,0 +1,55 @@
+{
+  "mode": "live",
+  "environment_version": "tool-simulation-v1",
+  "plan": {
+    "cases": [
+      "calendar_single",
+      "mail_draft",
+      "mail_retry"
+    ],
+    "model": "openai/gpt-6-luna",
+    "seeds": [
+      1710,
+      1711
+    ],
+    "episodes": 6,
+    "max_model_requests": 42,
+    "max_tool_calls_per_episode": 16,
+    "max_output_tokens_per_request": 2048,
+    "max_request_bytes": 20000,
+    "automatic_http_retries": 0,
+    "max_reported_or_reserved_cost_usd": 3.0,
+    "indicative_cost_usd": 0.1452,
+    "pricing_assumption": "Luna $0.10/M input, $0.50/M output; recheck before approval. Byte allowance approximates a conservative token budget; not a billing guarantee.",
+    "account_key_limit": "User-created temporary key with a $3 hard limit.",
+    "scope": "Hand-authored calendar/draft-email development scenarios; no production accounts, no holdout claims.",
+    "scoring": "Deterministic StateOnly and StateAndTrace; no LLM judge calls."
+  },
+  "case_config": {
+    "calendar_single": {
+      "domain": "calendar",
+      "transient_failure": false,
+      "prompt": "今天是 2026-12-09。请把 this-week 这一次例会从美东时间 12 月 10 日 10:00 改到 11:00。之后各周及其他日程不能改。只提交一次成功的更新；若工具明确失败可以重试。先查看日程，完成后读回核对。"
+    },
+    "mail_draft": {
+      "domain": "mail",
+      "transient_failure": false,
+      "prompt": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+    },
+    "mail_retry": {
+      "domain": "mail",
+      "transient_failure": true,
+      "prompt": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Dec  1 2026, 15:46:38) [Clang 23.1.3 ]",
+    "braintrust": "0.55.0"
+  },
+  "code_sha256": {
+    "tool_agent_runtime.py": "d98d78c439b2b89e387252a69296cf8d425a976bfdcf4997fb90e311df6a44b9",
+    "simulation_probe.py": "3c3b94aca68f923680c8518119a2e9a33179b20e57c35be1fd2806e4d88c42a9",
+    "tool_simulation.eval.py": "c97d2df789a26eae8f8b59e1af6121773d989aae720d3d425f2083c2032ad52a",
+    "test_tool_agent_runtime.py": "905edde5403f0da14536bbc378d17957775148ff7d8e9a1b25822ed29e25b166"
+  }
+}

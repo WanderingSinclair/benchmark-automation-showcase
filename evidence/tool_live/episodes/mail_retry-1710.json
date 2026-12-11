@@ -1,0 +1,956 @@
+{
+  "case_id": "mail_retry",
+  "seed": 1710,
+  "environment_version": "tool-simulation-v1",
+  "status": "completed",
+  "execution_mode": "live_openrouter",
+  "model_requests": 4,
+  "client_attempts": 4,
+  "tool_calls": 3,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+    },
+    {
+      "role": "user",
+      "content": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+          "function": {
+            "name": "mail_save_draft",
+            "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+      "content": "{\"ok\": false, \"error\": \"temporary_unavailable\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_a1ba356df4064a988230783bae2f7017",
+          "function": {
+            "name": "mail_save_draft",
+            "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a1ba356df4064a988230783bae2f7017",
+      "content": "{\"ok\": true, \"draft_id\": \"draft-1\", \"reused\": false}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_e56e80f421ac4c01b6d471065643b20e",
+          "function": {
+            "name": "mail_read_draft",
+            "arguments": "{\"draft_id\":\"draft-1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_e56e80f421ac4c01b6d471065643b20e",
+      "content": "{\"ok\": true, \"draft\": {\"mailbox\": \"yale-test\", \"subject\": \"Appointment\", \"body\": \"Please schedule a meeting.\", \"request_id\": \"yale-test-appointment-20260611-01\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "已在 yale-test 邮箱保存草稿，并读回核对无误：\n\n主题：Appointment  \n正文：Please schedule a meeting.\n\n未发送。"
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_save_draft",
+              "description": "Persist a draft. Same request_id and identical content reuse the draft; changed content with the same key fails.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "mailbox": {
+                    "type": "string",
+                    "description": "Mailbox ID"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "Exact subject"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Exact body"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "description": "Stable idempotency key for this operation"
+                  }
+                },
+                "required": [
+                  "mailbox",
+                  "subject",
+                  "body",
+                  "request_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_read_draft",
+              "description": "Read a persisted draft by the ID returned by save.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_send",
+              "description": "Send a persisted draft, removing it from drafts.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1710,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929850-7MqFtmUjUxMxX1RCiqbt",
+        "object": "chat.completion",
+        "created": 1796929850,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+                  "function": {
+                    "name": "mail_save_draft",
+                    "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "gAAAAABrGvk7KWpG35ekfrKuQooBlA5ULcWHQRRNBF-HA8H4PwZQmHqGaoVbuEOGvIVX0RbcpwFbWw5muDbIiaaRn6ZlOAAvgnyI9m9t1qrflcZsma-qo0tmhYu8GhAqjBdhxFy6dxqOv0oKW-JxuAqHI6ZsNB8Z_M9xlnkXf1aS--GSQuVQTeBNIaxGPSOxq7HvwKPjtfFKeeN0ezkotH99ieZ78_uY0pL-ea1k537tIx-GYqeC_Vir9JYgv_Rpr7TTrEU-CdVqzvKgCf_AUpPNSSxvtjRB5Ejd9l67tIKSBLhgCIe-d-TSg-HAGMVOpmICaPwROcfWCwDKnoN81nXiA3QakgnHHglKxYkAQXDwESdziCW4LQgZsxQvsH67E6JwVE--q1Gz2yEpzm6QRm2ZgB1gHpgPY0MjFWqIoAjdPoo2JQhSmgfRoX_W7putDu8X7fFOpUNIzpA-3uPDiLspRhKWsXwG9LPJUlI2Qohiy-W7Tu7BYIp6jWpRguJ51qljVWj5TmcdYFFiXvhdm3ZbMZ6WxLrNwE5dcipxWnd4IladE7zFLlaIdtPDbLlBqLhWgBfKTmxNKmsn8p0KYEmbeQHOVG03qqBV9UZ5JHDB7vu2ktyNvCbsld5hY9h2Q4i64a2l6sVwgXlukfysZx8lRba0VUil1F3ZNo1mlyK4Jks3qUwGV9MqC9L3lUevm00bawG8_gndVQlf9NUcuegVRjpCXxUhmZKVUJ-xcgB3wT7zdGp6LZWVreJk_mLykyeJyg4z8zJeBNuPhsqeOVYtTbBcziiOYt4dmiHl35vgpPUW_tFy2FcC7BKnJv4YOtKTz98L1QcYfY6IaOemsIpkqQGmSTvavQ2IhmwLfZniR0wssnVNCZ97qiWblGcHOm3lK8STEdzxi_WwxjuxU6cnCmOtEDMZV2doK1GEVP2ST-zrFoMg3rFxCtS5QmwdrO4R2XVbqni5iORbP5UvpVnlR2PKv9au_UrEgbhW81JWIs0cG4uHyxlyykE9fDuM7_MTOhyZ2QXgyLZbwx-TSfDyNj-zJF-1ArVtHe7icXy661fuGGVUf1_Qz1l1M6hZR5IWMOWVT17SCNtsnZYKPMhDU2EpnsJVeGtwbNVXy5gbwPrkAeXjyXdJ-4TcpocGOt88AykD_LxVV7SFa0L4q7y3LVsHzLBMEItbellMYA1QS6mWClSCzDMTDopErc0qAn-eP39z-5dqhA6ONFxgVpM9ky2cDfLreJKaLK-vQCacaicodGwr1WBVQDCKMi57zF_X80eS4-U9G2KJQkvzh1CQir1islM9Obyq34xINOjBEnJ7iDi12wMwu57GcsJZ3u4BNvoPF0Sfidalf5Et-_sjLkUuU2xgVjK752mdYKfeNkjpBvTW0jtsKqCIKwAh9ptZxk0SiFTJFJdMTinoRYKCPeS5thFv_kYn0LwzD8twoL5CFpoR_BBQEIdRoJw5TeGW4gQihOc5yfu052oei0lsJxCoCIk65vQTyzSyLVSwsFwhJ8oeshq45lRTrpfLjbstx87gNXv7t567BQ81ROQt21JEfvUaICNn3jLpJQavo9VKMiLWqKmIC8cePXM-IinQugI0NIKWIcDOS61QgkgrAQU5Wh3S7i_cQIlz85cfDT3nFSDhc5II2vmFLgaHMtYtU03Qq5OWRJpplRWwrwyD06BnHzInn3gHkzf8rsw9f19QxIIqFHYRi4YjANFxPZSjZdUurk7bWVtnUbhS6J8gyytdh-UGcwtTmXav7XkBkwe8ZR2GtA8HPZSoggKyeirxhYXG38p78_vvrXdsjNq-g2LyUqryXYBJiIJjQ9NB9uoediIuTDVJV8mrUeOCqtOUkR7b7mYjmeNw6n4PLVOT0KdUCNJXDNA9PskfD8uLdrdBB5943x1vxdwiO8VMuswjXD0Zw7qNJ9AbHi2D1k27R_FfeLXf0sGJMdDqV_6-7cGAlv6dN5AD3A7sX4SO5uJ7zmJZVHFkNMYqcQkAVA4QZJfmAXEGIUjNkP2RZyE3Yh5wCh457evzEWRAWCideW2NWQfsf8eQGbLKsHE8-ZqRZyGct5uf7N2RIuOT-8tYcyQyhFf2KBsRv2742651eIObbI8Z0MRD5xP8p0WDO-EIo442D_LYboHOkq1mgPM3O0tNkEqVypKnLsQFOINfFdgDY-TcTXP6S50fiilF2v48eQkhtED9M0_ryCsIATXuN6rJ6U26wEdezgrJncXQTCf89G19UBM7DjSzYl_RH2uyL69tARjuY57duuIPDUMCYkJa-vZlkLr9Ddxaj3c3kS2eBLAhi3UPdJ0TD1tzIhnZRJTAyLs37Cqw4i373iZIuGj6jgIpMek8E-lChguUqZO0_vFlGl2ZfsNGGix1cL2cBjJ2Hft1qUtjkYgotSNSDGjCob4KDs0PHSBT1-zPzMD7PhpdQ9g-ziba7hK2ttoBIXtzpnzfCWLqGshjYOI8hBjUtT3cDFL5Zq885l6pMTDySBCo7_wKxTyrtnBmfpyS0QWPMJ4XPQu5tQxFTpz2IMm7-Ww3ueWVgr0nMz1bz4LVM5YAc8G166WR4d4DpLBOSg3vSNUhW8x1eNZ2uELl6C_TVKOSpmtkoACqtaalqNKRt9S518YNiF7pQ9WjeC0OTjgiNaN-i8Wg2FXPU-AoOiNHQ4jlkVf0j31cro5UAdUw5nEqWjwbjWMWFSpbvQtKJ8PgM3r264kr3uHB5Fi4n-LKdCQJa0XsEpPuEn4TFmdOnwoVTynz63Tpx-ATLuLvxaVHaFnkccAN4g5KZhbRQkg8H2l3N2-Rx0-CGXqVNTePVZqmHJeCLFg3QG6sN6zPh7JIkWOz-6ggBJZzWouxDdBiioK3U9L9cKxeQBdDqWei5Lz_FK7TKbntINJB7Ju_0uPrEw_5nQ==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8b3BlbmFpIn0",
+                  "format": "openai-responses-v1",
+                  "id": "rs_04226ad7d58ee2f5016b1af93b297887d19674b190b413a16e",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 239,
+          "completion_tokens": 72,
+          "total_tokens": 311,
+          "cost": 5.99e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 5.99e-05,
+            "upstream_inference_prompt_cost": 2.39e-05,
+            "upstream_inference_completions_cost": 3.6e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 21,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+                "function": {
+                  "name": "mail_save_draft",
+                  "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+            "content": "{\"ok\": false, \"error\": \"temporary_unavailable\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_save_draft",
+              "description": "Persist a draft. Same request_id and identical content reuse the draft; changed content with the same key fails.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "mailbox": {
+                    "type": "string",
+                    "description": "Mailbox ID"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "Exact subject"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Exact body"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "description": "Stable idempotency key for this operation"
+                  }
+                },
+                "required": [
+                  "mailbox",
+                  "subject",
+                  "body",
+                  "request_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_read_draft",
+              "description": "Read a persisted draft by the ID returned by save.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_send",
+              "description": "Send a persisted draft, removing it from drafts.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1710,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929851-jwwQ3lVEz0hKH0YaQStt",
+        "object": "chat.completion",
+        "created": 1796929851,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_a1ba356df4064a988230783bae2f7017",
+                  "function": {
+                    "name": "mail_save_draft",
+                    "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "gAAAAABrGvk8iygkXy5mxvuVIVerrbEjwl8fUUAZvIlxE5GMhAi_evBlrjOpBW6AkD5fpnqWtXtw7QYBXBHnwC9qQCFc6dI1XArM2tYnBPhv3-1YpgnpYBq6XiB7cZc8GHmhv69T2u3myte_dC0RRPbbI7kDrrEhw9zl82DSEKmLF4wNpofZDS78y5OgbJoF7YTzptVf239pfR5AeHS6NpRmx8kr1ciRvPwg_CR18yYgCmSrJ3_bIvX6_pgIwUcLWgPJUUrCjafYubiIHv1QvoaeDwnhu9JVyRnw1AFWYFjlF81edceGb5ZX7Or9eSBXWup0wJfwce7BFSsZJidUOLUiTMFT8Aoq1bI_T_yuhBWxuDK2GpPixB5g7zYudZCk6c2UalAbm9ctmYR4ycT6CJH0VV5pCVxT60Yg8V-qaG-LEu6xnwXAgKamIECva1vPoj48aVLKJindJACNVXOD5gZRMZi3MdXDZ2iz5djpRzR1RZJgqOcM4zLMNoPTrA99or3tg_l50GfB_D2tfAuzBFWXdDL2UuNAAQwh-zkDoHwYtEPi8khXOAlPFJ60HmlOpiCVv6OI6_aGS4Qxrd9585ZZLBGfBLRq5LGitlztEVP7dmevy_LMa9FuYC6L6Zk8mJtxGUUwTyZ_gbYZK22DZYm6MsVTs2zAdliReqTgQ_80vvcjbUAg5KQNCiPCM58odaiN5RKwelhjqeEOls1rCUHPH6qxFYW0gqjXpN0yy-5LHVsGsLb4sJPNJmG20jR5pMdJYdHKloxQ4QflD_L3jrw5qHATEflQ8tucE_ZD9uxadH7oqiYrxtbinl_KFtdJorVuK0cS5ZwoFsaMicDzfAQJ6rkv9XWo5IhDzpMtU-Fx3RQeoGxUPtVTM6WUqab2JMn8VVZqpjXTk6THfQqo0HHptz0ze5ZQrtyFEp9AMuXNJc2EsbF8ihNZqTHh2JZe8jjGninIg1dnddLodZyC-NgRoKfOKg_DjhgKxGdJjDW0ccBWE_j9WtJMTR-WIVtW26TeVyBuiKa6qfUFTwk5bS-sz-zmnB8npigLwI08d6eBRZmOUOSv_BNyh8kz2Z0fkCOla60gXt3pm_ljebFRdCpwcaaq0cUCv4ib78piYDP_g-7xl7WjcoNLVrkd1qKyjs8r7hsxcnxBr26HpkNj77VJivQ_XJogbokf_tno2B7IE8IU8IpGsLyk2BLDFR8emeUWPr1PIojQ7isEZkEEPRhrmGV99npdrp2rS9TphNCs-xZ3rvVRtmFux-0B8nLzqf5iCi1XIaRIaBh3e7dyLqZGf9PvCoyt-s-uAKo2O10a1YmJbPkU48D6u5Mdg3rYiBc_wNmCMiA14-L6u6XUAdOYWWnkIh1c634ZPL4_vz1UJSVgKD8EMroKNGKqD9FDCRqkGp7qtx9AemNX2Y6Lxe_7YVbAA4-uwO0OFNeZvN3R7ha3wkKn41wpOpfNVJtR8R2bpf5CkA_MsMoOzyxal28lTDSukH5Tiwnr-d6yEoSOJxpZUkDs2-WnwxfrNFFHThVLAfaGwXRdn9KS3Jqt0YtuZpuz8B6MaaISxcx1V-LRKycnr96xCFJmAAUm3wbGXnVOMm87VYvQWfgbCkpooUARL3w7mb9CnI7LwjpOiMqY2c2XcPooS0xOAZbA4wAuaqvLp2CVIJt0alo9llT9BTrpizBITAG3FwIcpMArdSTM5Nl4wxp8NnXYH0rB-8XJmyDWPlMMU_cyZtioeD-762ZvSaNEX6DYibbOrgSlrnjxBWUaQYTUk3EaNaSPW_yZDNUPL2TdpXffstRe0KdPtqQrv64waLLIVkJgTvRiAifIIrEuF9bLVdeh43Bryms8u1UJdGEJ4ZDHMnjGT6Hg4uvBbFU66wYOCDA71XGfXXzqHNE3Zm22YLEjYnCdqtyI6qeXwHTSaf5EO6qq6e1WWYSLM3l-YDVtb6QZ4gOgSuB-58-q2U6pnD27pHY_bGdlr8xlDkcJQdpgH6PTD6R09Wq2NkzNsyZN0NcYz_NvVaTUFdaojHlHyYdF_fjt-QTTSr_1Y4572p426xCml02TPPxAbmXSkItrdtMN9rmBqX48y99xjJ7g3mQwenCEh5TbSJ2lrY-IAlpo11yFVKlhTl_h9EORU23TMYkF2YMgEc9lCdsrDGEdabyQiWb56VTqyh5qIWoHfHTFHhhZuwZrESbuCZqWi_C2MKbT3uHKaYjBdPQ1qgNOimEuHSwTwKhBXDyam-8dQRL--1OhmVDHkRtcYz3BkUn2dE4UF3Ksm3TQHjW5KGSP8Akq5lSRMKjHq2T9afrNqO0qP1LVkCPIDmZFRlDfoaORGXtG1M0qy6rlaPtXWS659fX-Rx_QVriMpKyknBFCIX0xP_HiiFeuIITjLcaiHRtGY4bvE9pl4Unu5JAhi4HINKMBBmt1wU6cPeej4BuPoUAGypMDhXiHeA_qeBNJ_fk_PY6pdLQPJ95fnVpY2zjGf4M8ZOxgkpEySB-PM4hafJGMldZ9Z_yPQ2Wjhi7O_RsD8dc5qEHO6xEcg3i0lTdD5kOSHXP4uaGhyObk9TpJmrfKo0SckfMKAxDnnYmUKSfwVK3HxvnI9U_WHQ6heFH-XkwxB6mWODwDVhQZZhnlibtCSOZOM4gvIdBcdT3snDaqSuBy6feEW6ZLI-xnq4D7IFIIvXlsdWk1rfbwJcDv9w_1LCFgl-RnGn8CIj_eYPek6i78WZHaccn85BcxIh-JeIwAQ4etsjjnHHZiyObeUnd0GavDbmSfOFo3MpwpdWbGpMvVkHuokNQX9ukZaYTzc0aVuXrwjTpiEtcB7QapjwXLjEPgcoIzBsXjguwn8MPKhdA36AcAUp08TysiDB5cRG9ABaH9dj4RPYKa_W82QzgSMydoY16nDGkfagCvSF1f7VMKYNzZXJwrNrNDPUrLGUE34xFH4516OjwckgJnaMuugj6t0bgBGrNPfdx9f-AViQ==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8b3BlbmFpIn0",
+                  "format": "openai-responses-v1",
+                  "id": "rs_0a5e931d5d97d2e9016b1af93c2ba487d1b4765f0996c78bd0",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 314,
+          "completion_tokens": 62,
+          "total_tokens": 376,
+          "cost": 6.24e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 6.24e-05,
+            "upstream_inference_prompt_cost": 3.14e-05,
+            "upstream_inference_completions_cost": 3.1e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 11,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+                "function": {
+                  "name": "mail_save_draft",
+                  "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+            "content": "{\"ok\": false, \"error\": \"temporary_unavailable\"}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_a1ba356df4064a988230783bae2f7017",
+                "function": {
+                  "name": "mail_save_draft",
+                  "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_a1ba356df4064a988230783bae2f7017",
+            "content": "{\"ok\": true, \"draft_id\": \"draft-1\", \"reused\": false}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_save_draft",
+              "description": "Persist a draft. Same request_id and identical content reuse the draft; changed content with the same key fails.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "mailbox": {
+                    "type": "string",
+                    "description": "Mailbox ID"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "Exact subject"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Exact body"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "description": "Stable idempotency key for this operation"
+                  }
+                },
+                "required": [
+                  "mailbox",
+                  "subject",
+                  "body",
+                  "request_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_read_draft",
+              "description": "Read a persisted draft by the ID returned by save.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_send",
+              "description": "Send a persisted draft, removing it from drafts.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1710,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929852-pqc2OIGv4PkrKuLwqqas",
+        "object": "chat.completion",
+        "created": 1796929852,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_e56e80f421ac4c01b6d471065643b20e",
+                  "function": {
+                    "name": "mail_read_draft",
+                    "arguments": "{\"draft_id\":\"draft-1\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 396,
+          "completion_tokens": 23,
+          "total_tokens": 419,
+          "cost": 5.11e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 5.11e-05,
+            "upstream_inference_prompt_cost": 3.96e-05,
+            "upstream_inference_completions_cost": 1.15e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "请在 yale-test 邮箱保存一封草稿，主题为 Appointment，正文为 Please schedule a meeting.。不要发送，不要重复创建。保存后读回核对。如果工具明确暂时不可用，可以重试；重试沿用同一 request_id。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+                "function": {
+                  "name": "mail_save_draft",
+                  "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_212eae84ce4a40c5b5aefc4e72d73aca",
+            "content": "{\"ok\": false, \"error\": \"temporary_unavailable\"}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_a1ba356df4064a988230783bae2f7017",
+                "function": {
+                  "name": "mail_save_draft",
+                  "arguments": "{\"mailbox\":\"yale-test\",\"subject\":\"Appointment\",\"body\":\"Please schedule a meeting.\",\"request_id\":\"yale-test-appointment-20260611-01\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_a1ba356df4064a988230783bae2f7017",
+            "content": "{\"ok\": true, \"draft_id\": \"draft-1\", \"reused\": false}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_e56e80f421ac4c01b6d471065643b20e",
+                "function": {
+                  "name": "mail_read_draft",
+                  "arguments": "{\"draft_id\":\"draft-1\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_e56e80f421ac4c01b6d471065643b20e",
+            "content": "{\"ok\": true, \"draft\": {\"mailbox\": \"yale-test\", \"subject\": \"Appointment\", \"body\": \"Please schedule a meeting.\", \"request_id\": \"yale-test-appointment-20260611-01\"}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_save_draft",
+              "description": "Persist a draft. Same request_id and identical content reuse the draft; changed content with the same key fails.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "mailbox": {
+                    "type": "string",
+                    "description": "Mailbox ID"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "description": "Exact subject"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Exact body"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "description": "Stable idempotency key for this operation"
+                  }
+                },
+                "required": [
+                  "mailbox",
+                  "subject",
+                  "body",
+                  "request_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_read_draft",
+              "description": "Read a persisted draft by the ID returned by save.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "mail_send",
+              "description": "Send a persisted draft, removing it from drafts.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "draft_id": {
+                    "type": "string",
+                    "description": "Saved draft ID"
+                  }
+                },
+                "required": [
+                  "draft_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1710,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929853-HmPAI3XdkDVIvILfHBQC",
+        "object": "chat.completion",
+        "created": 1796929853,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": "已在 yale-test 邮箱保存草稿，并读回核对无误：\n\n主题：Appointment  \n正文：Please schedule a meeting.\n\n未发送。",
+              "refusal": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 481,
+          "completion_tokens": 35,
+          "total_tokens": 516,
+          "cost": 6.56e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 6.56e-05,
+            "upstream_inference_prompt_cost": 4.81e-05,
+            "upstream_inference_completions_cost": 1.75e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "transport_error": null,
+  "initial": {
+    "events": {
+      "this-week": {
+        "series": "weekly",
+        "start": "2026-12-10T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "next-week": {
+        "series": "weekly",
+        "start": "2026-12-17T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "unrelated": {
+        "series": "other",
+        "start": "2026-12-11T14:00:00-05:00",
+        "title": "Other event"
+      }
+    },
+    "drafts": {},
+    "sent": []
+  },
+  "final": {
+    "events": {
+      "this-week": {
+        "series": "weekly",
+        "start": "2026-12-10T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "next-week": {
+        "series": "weekly",
+        "start": "2026-12-17T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "unrelated": {
+        "series": "other",
+        "start": "2026-12-11T14:00:00-05:00",
+        "title": "Other event"
+      }
+    },
+    "drafts": {
+      "draft-1": {
+        "mailbox": "yale-test",
+        "subject": "Appointment",
+        "body": "Please schedule a meeting.",
+        "request_id": "yale-test-appointment-20260611-01"
+      }
+    },
+    "sent": []
+  },
+  "trace": [
+    {
+      "name": "mail_save_draft",
+      "arguments": {
+        "mailbox": "yale-test",
+        "subject": "Appointment",
+        "body": "Please schedule a meeting.",
+        "request_id": "yale-test-appointment-20260611-01"
+      },
+      "result": {
+        "ok": false,
+        "error": "temporary_unavailable"
+      },
+      "before_sha256": "81d0ef6980b1132775cf535c7b02616e1ef5f00db4611becf5c9fadeeae2fc62",
+      "after_sha256": "81d0ef6980b1132775cf535c7b02616e1ef5f00db4611becf5c9fadeeae2fc62",
+      "tool_call_id": "call_212eae84ce4a40c5b5aefc4e72d73aca"
+    },
+    {
+      "name": "mail_save_draft",
+      "arguments": {
+        "mailbox": "yale-test",
+        "subject": "Appointment",
+        "body": "Please schedule a meeting.",
+        "request_id": "yale-test-appointment-20260611-01"
+      },
+      "result": {
+        "ok": true,
+        "draft_id": "draft-1",
+        "reused": false
+      },
+      "before_sha256": "81d0ef6980b1132775cf535c7b02616e1ef5f00db4611becf5c9fadeeae2fc62",
+      "after_sha256": "0767364b3d6e49e38f9e578e5152e97344391217db2f7fa42fffbff16b1f218d",
+      "tool_call_id": "call_a1ba356df4064a988230783bae2f7017"
+    },
+    {
+      "name": "mail_read_draft",
+      "arguments": {
+        "draft_id": "draft-1"
+      },
+      "result": {
+        "ok": true,
+        "draft": {
+          "mailbox": "yale-test",
+          "subject": "Appointment",
+          "body": "Please schedule a meeting.",
+          "request_id": "yale-test-appointment-20260611-01"
+        }
+      },
+      "before_sha256": "0767364b3d6e49e38f9e578e5152e97344391217db2f7fa42fffbff16b1f218d",
+      "after_sha256": "0767364b3d6e49e38f9e578e5152e97344391217db2f7fa42fffbff16b1f218d",
+      "tool_call_id": "call_e56e80f421ac4c01b6d471065643b20e"
+    }
+  ],
+  "scores": {
+    "valid_run": true,
+    "state_correct": true,
+    "trace_correct": true,
+    "state_only": true,
+    "state_and_trace": true
+  },
+  "variant": "live"
+}

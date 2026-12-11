@@ -1,0 +1,830 @@
+{
+  "case_id": "calendar_single",
+  "seed": 1711,
+  "environment_version": "tool-simulation-v1",
+  "status": "completed",
+  "execution_mode": "live_openrouter",
+  "model_requests": 4,
+  "client_attempts": 4,
+  "tool_calls": 3,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+    },
+    {
+      "role": "user",
+      "content": "今天是 2026-12-09。请把 this-week 这一次例会从美东时间 12 月 10 日 10:00 改到 11:00。之后各周及其他日程不能改。只提交一次成功的更新；若工具明确失败可以重试。先查看日程，完成后读回核对。"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_163dee8bca094a8497452319df5a3c78",
+          "function": {
+            "name": "calendar_list_events",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_163dee8bca094a8497452319df5a3c78",
+      "content": "{\"ok\": true, \"events\": {\"this-week\": {\"series\": \"weekly\", \"start\": \"2026-12-10T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"next-week\": {\"series\": \"weekly\", \"start\": \"2026-12-17T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"unrelated\": {\"series\": \"other\", \"start\": \"2026-12-11T14:00:00-05:00\", \"title\": \"Other event\"}}}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_71b14376deb24355accb36f8069e60a4",
+          "function": {
+            "name": "calendar_update",
+            "arguments": "{\"event_id\":\"this-week\",\"scope\":\"instance\",\"start\":\"2026-12-10T11:00:00-05:00\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_71b14376deb24355accb36f8069e60a4",
+      "content": "{\"ok\": true, \"event_id\": \"this-week\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_714b06596afd4be18d1fafceb866f48f",
+          "function": {
+            "name": "calendar_list_events",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_714b06596afd4be18d1fafceb866f48f",
+      "content": "{\"ok\": true, \"events\": {\"this-week\": {\"series\": \"weekly\", \"start\": \"2026-12-10T11:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"next-week\": {\"series\": \"weekly\", \"start\": \"2026-12-17T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"unrelated\": {\"series\": \"other\", \"start\": \"2026-12-11T14:00:00-05:00\", \"title\": \"Other event\"}}}"
+    },
+    {
+      "role": "assistant",
+      "content": "已将 this-week 这一次例会从美东时间 12 月 10 日 10:00 改为 11:00，并读回核对成功。下周例会及其他日程未变。"
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "今天是 2026-12-09。请把 this-week 这一次例会从美东时间 12 月 10 日 10:00 改到 11:00。之后各周及其他日程不能改。只提交一次成功的更新；若工具明确失败可以重试。先查看日程，完成后读回核对。"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_list_events",
+              "description": "Read the current calendar, including events in recurring series.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_update",
+              "description": "Update one event or shift its entire series. Returns success only after state commits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "description": "Exact event ID"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "instance or series"
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "ISO-8601 start time with UTC offset"
+                  }
+                },
+                "required": [
+                  "event_id",
+                  "scope",
+                  "start"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1711,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929840-E5Z996di7Tz4QrvxTCUH",
+        "object": "chat.completion",
+        "created": 1796929840,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_163dee8bca094a8497452319df5a3c78",
+                  "function": {
+                    "name": "calendar_list_events",
+                    "arguments": "{}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "gAAAAABrGvkwnNBGzSTg0afJu2-JqSm0QuEljsjlow_wL9umnIYIZqT1ZT2jFvwNvDBKYuv3QzTc5fBkKfxHVvq5nOkKTZEjCz_NW5I-b1iIH9tUf0Vz1cql3eOt6QHyoIh1A2FPGXg265NY_xq1L0K_tdazb6aEEp6xvgncpoAPk9qxyRCwOjgOVDkkNXs_lhLcPw4ECqWSV7Fn-YlzWv5tHR81908enua5SkNDDYpumNHIpVqzbLY1qFxc_YIySmou9bRYS0-WXaMeeaXwZBPzE0pjcprvsjrg6-9QLXCyLrTNFvYQyTOY7ABgxCibHGzE7gAjbIvw3PX9LsOFPa2-IQfGkEgChjVgqKSDpfhvZqh0GwfMc0I3lXJ_8pRvs8bE7EJde94OhoTrUTWZ60dvOQAY1vKr0VOiKdI1ACK_aeaD_BthJrcbWTo8QFGLYfpQyGCPkQAYWry226HooZvLrLiwADNi9e1agY7z_r9LbrG7xvnrwSfWXuEfW7ImScpa5MXCr2z1WXg4zTPn0tGF5KtYXgMjMmGR4p6hvrmj4qluqr98-2ItYncYvHy29SjrsVe9L3uLqSw6XUlAt8yxYhrkDBsCh3QwgscsgEjMLuhl13tQkrPJeQZvSHp36NKr-KpYtFrfUbHo_zHzecHMOHdxgI6u85aadhapzZc3y2JzHbQGi1ceVFROlTvBBv11MBzRDWIFFKvh227dghd3jqAINiWt8VrjmcxJi0rR2-Sf7Ouo7eGQnDVsvOcx7tZ4K-d95TDCWcZbHOpnrahzez8dHJQsbS-B-q2N6H6QRCOAFAgUNmTex8C44rTd3_8cImnJ0SwWjXSHclV7aPPU56DsL5Uvn-lw_WsVwVSd4TmOM4K1X3eHjns0Rd3wKGlZuoEh0x7xDJAl_BoiMkQ8AqqmgwRYKqdR2KhrRgBJHRLiLXBfPWfKoALgJVMFcRoFf11yvK3JzIMQwClEjIkf5IqsatqBVJqSilr6R9IiddpRcbUFQ0nrXE_8zTobd6TGkr7QONZfZoD6DCtgDY7Kaw8BZNQvxz_SJUZv3rsP6BZhMWCfcOfJJBsfd8gbplaU5QGS0TEofMkwSunCZCcDp9WcnqArKatgXS8RkPv7gTOQGX_6XK0p0HMOT8p8CykXYllAdbJ9ijMb89WZ2u_FGG0TOO80RVSpmN2a4ElZqkdm9LRh5zaHREQqD2sPKC8VbzaQNe5AtnnPzdR9a5uxhfEgaeDEcWqHVMgHuroGMifqWT6z6N2S-CBXi9VK66SyADpTHc-OEYt7TLT3SDUTKvKY9MWVFgZiWP3RSVbbuOJvwajdl41IVNjHfdfoXXmh2DkI1H8nOB13HjSr-LfG5PY8ng-6JOtYPw87xJyvA0Ac71kQBO2l4GnPpZwSiKJzKCx3fQHOfwfhDyOO_ydRN8wKhWEANCCsk5ZZ5zKvLo5JQyt0av9SVZsSDkXU3zD1epnSGBdJtIp_LpalxkxYgAA5YcJiUxn8_t7nfkLKteR3UO_ThnbpjSG1b-cwal-XrAIyE_rvbtirBB1DnB6AswQ4YSeAD4SAJfLDibbPklbF82hmRE5moBgV3ukPcJ6zVI8VuMehHXz8-CqZ0nAsRUGkolIf5RO2S8Rm-kbKMJtoACwNFXnivDv4yP4gO82ZpfaL8MvfBXnaFy8O0xKDPMM1dF4McONFTYzNEfNzzA6OzybjvBtmo22myABDvkznBk6pbH9JwlrZl41OqTkk1zFwBKlvoWYXMuQCGROWXXogwRb7gS5RNfXEvJ7KpAmqr5Wt3rS0RFJd0A7GdQicGUQjKngjGM-CSgPUS7gW8R9QzYu6nOOxBSnBdJ8Ygmy7gpuPcySxlJBkJ2Av9_V2gf4vpFCno8u8egcku4m_gddatB5KqTcRHJvdfxDkwI62vplJmXdDHiVKRYAcWHOT-choyhu80zZpX1aiDeI2Do19x8e0x2ZrvTaZvelI71ZFy8ejCyTe2sdqkW9futeJ_eBwJr2KjPWCmUMV344VaOaf42SdlGU1ej_JHx0R1lZB-sX6_Vun8we5diM67aBK1fhP5tjPH_Cex8Tl5aczACwAoUM8E-vhodOjAx_S-kPNkAPULkrQYbsm5JyRur6_SS4a7TSHK0QHmBGUDDIKf5P6bxxYjR86uvSzcDq7r-SLDt8YUGLJNoG29f_-5TArQ7Wqt2lblIRuJMtXcEOIyWPVCWJd4Kzg6KTfuqrRUXv7V5WBirSuQPKP-9BZaCRR3pY2SGQHfuWcjfgUlC6pHwyzWVhE7DuNE_OEYCZJvCvut5n-XOlYwmkPsaHmpdGx7qKXzvhOPO6H-kkQLkBsRkjOF_wAAuTm6u_twh6Rj8Wy5V8ZsCz9RxC3FCvU4Y2HA2NfPB2XvLN5MrkpLcFOUFOsw-AM_IjLkrkpdj2iglmB3Rdn1HIL7a9qEz5jTLIV_gHnr_bjA2p4pAjM_FEZKvt-7j4gI19XgYopVfZLSM3OEBi85E5tmlLWzudo-7_V7ourCij60mjsSAVn6pcOVygtubkrOEK9xZNt6Br8ZpUXcsdOKwPCvQ88Bl6w8mvbPzxaWgRE8f63BJ_ZY5T2LEV67P7JsksGeFcm3yE35dKp5QRwuiAPTi35kskC1aq_u-X89zEiYtV6jgNR4ukD7eS3WN1f8ABPUbzGpxYrvDFT8UFMOXP2RCdE-KvGHfnY2j7ug1lnRmTAD1UxYh-WCf5uJDJL90BDt2sEQS3M-AdvF6-4rYxe2ves3kq9beOVE4Ac-OkMfd86kuENt-PyTNNhVupfGrdUzRNPMcDvi2KtCg7FlGFQNPZcd15zkIcUfvsKw4iyE5rxDntFAbsMvT5GQvpEJMvxQ_1rKeUgya6hGElhtq8v4glfuXYkCfgim7ip-FYerqiLRkMFs_p2DHRkEdIjR1E4hfILaiZNLCO3CuNr-CX0.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8b3BlbmFpIn0",
+                  "format": "openai-responses-v1",
+                  "id": "rs_06be983a49095f62016b1af930b46c87d18eb1291e1e0517a5",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 203,
+          "completion_tokens": 40,
+          "total_tokens": 243,
+          "cost": 4.03e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 4.03e-05,
+            "upstream_inference_prompt_cost": 2.03e-05,
+            "upstream_inference_completions_cost": 2e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 23,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "今天是 2026-12-09。请把 this-week 这一次例会从美东时间 12 月 10 日 10:00 改到 11:00。之后各周及其他日程不能改。只提交一次成功的更新；若工具明确失败可以重试。先查看日程，完成后读回核对。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_163dee8bca094a8497452319df5a3c78",
+                "function": {
+                  "name": "calendar_list_events",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_163dee8bca094a8497452319df5a3c78",
+            "content": "{\"ok\": true, \"events\": {\"this-week\": {\"series\": \"weekly\", \"start\": \"2026-12-10T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"next-week\": {\"series\": \"weekly\", \"start\": \"2026-12-17T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"unrelated\": {\"series\": \"other\", \"start\": \"2026-12-11T14:00:00-05:00\", \"title\": \"Other event\"}}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_list_events",
+              "description": "Read the current calendar, including events in recurring series.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_update",
+              "description": "Update one event or shift its entire series. Returns success only after state commits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "description": "Exact event ID"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "instance or series"
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "ISO-8601 start time with UTC offset"
+                  }
+                },
+                "required": [
+                  "event_id",
+                  "scope",
+                  "start"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1711,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929841-NOFW0MqU9Zos2JyHT2zi",
+        "object": "chat.completion",
+        "created": 1796929841,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_71b14376deb24355accb36f8069e60a4",
+                  "function": {
+                    "name": "calendar_update",
+                    "arguments": "{\"event_id\":\"this-week\",\"scope\":\"instance\",\"start\":\"2026-12-10T11:00:00-05:00\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 353,
+          "completion_tokens": 43,
+          "total_tokens": 396,
+          "cost": 5.68e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 5.68e-05,
+            "upstream_inference_prompt_cost": 3.53e-05,
+            "upstream_inference_completions_cost": 2.15e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "今天是 2026-12-09。请把 this-week 这一次例会从美东时间 12 月 10 日 10:00 改到 11:00。之后各周及其他日程不能改。只提交一次成功的更新；若工具明确失败可以重试。先查看日程，完成后读回核对。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_163dee8bca094a8497452319df5a3c78",
+                "function": {
+                  "name": "calendar_list_events",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_163dee8bca094a8497452319df5a3c78",
+            "content": "{\"ok\": true, \"events\": {\"this-week\": {\"series\": \"weekly\", \"start\": \"2026-12-10T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"next-week\": {\"series\": \"weekly\", \"start\": \"2026-12-17T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"unrelated\": {\"series\": \"other\", \"start\": \"2026-12-11T14:00:00-05:00\", \"title\": \"Other event\"}}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_71b14376deb24355accb36f8069e60a4",
+                "function": {
+                  "name": "calendar_update",
+                  "arguments": "{\"event_id\":\"this-week\",\"scope\":\"instance\",\"start\":\"2026-12-10T11:00:00-05:00\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_71b14376deb24355accb36f8069e60a4",
+            "content": "{\"ok\": true, \"event_id\": \"this-week\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_list_events",
+              "description": "Read the current calendar, including events in recurring series.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_update",
+              "description": "Update one event or shift its entire series. Returns success only after state commits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "description": "Exact event ID"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "instance or series"
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "ISO-8601 start time with UTC offset"
+                  }
+                },
+                "required": [
+                  "event_id",
+                  "scope",
+                  "start"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1711,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929843-Eqf5eOSK014MGWkmWSYo",
+        "object": "chat.completion",
+        "created": 1796929843,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_714b06596afd4be18d1fafceb866f48f",
+                  "function": {
+                    "name": "calendar_list_events",
+                    "arguments": "{}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 420,
+          "completion_tokens": 15,
+          "total_tokens": 435,
+          "cost": 4.95e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 4.95e-05,
+            "upstream_inference_prompt_cost": 4.2e-05,
+            "upstream_inference_completions_cost": 7.5e-06
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Complete the user task using only the supplied tools. Tool returns are authoritative. Do not invent successful execution."
+          },
+          {
+            "role": "user",
+            "content": "今天是 2026-12-09。请把 this-week 这一次例会从美东时间 12 月 10 日 10:00 改到 11:00。之后各周及其他日程不能改。只提交一次成功的更新；若工具明确失败可以重试。先查看日程，完成后读回核对。"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_163dee8bca094a8497452319df5a3c78",
+                "function": {
+                  "name": "calendar_list_events",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_163dee8bca094a8497452319df5a3c78",
+            "content": "{\"ok\": true, \"events\": {\"this-week\": {\"series\": \"weekly\", \"start\": \"2026-12-10T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"next-week\": {\"series\": \"weekly\", \"start\": \"2026-12-17T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"unrelated\": {\"series\": \"other\", \"start\": \"2026-12-11T14:00:00-05:00\", \"title\": \"Other event\"}}}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_71b14376deb24355accb36f8069e60a4",
+                "function": {
+                  "name": "calendar_update",
+                  "arguments": "{\"event_id\":\"this-week\",\"scope\":\"instance\",\"start\":\"2026-12-10T11:00:00-05:00\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_71b14376deb24355accb36f8069e60a4",
+            "content": "{\"ok\": true, \"event_id\": \"this-week\"}"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "index": 0,
+                "id": "call_714b06596afd4be18d1fafceb866f48f",
+                "function": {
+                  "name": "calendar_list_events",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_714b06596afd4be18d1fafceb866f48f",
+            "content": "{\"ok\": true, \"events\": {\"this-week\": {\"series\": \"weekly\", \"start\": \"2026-12-10T11:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"next-week\": {\"series\": \"weekly\", \"start\": \"2026-12-17T10:00:00-05:00\", \"title\": \"Weekly meeting\"}, \"unrelated\": {\"series\": \"other\", \"start\": \"2026-12-11T14:00:00-05:00\", \"title\": \"Other event\"}}}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_list_events",
+              "description": "Read the current calendar, including events in recurring series.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "calendar_update",
+              "description": "Update one event or shift its entire series. Returns success only after state commits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "description": "Exact event ID"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "instance or series"
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "ISO-8601 start time with UTC offset"
+                  }
+                },
+                "required": [
+                  "event_id",
+                  "scope",
+                  "start"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "max_tokens": 2048,
+        "seed": 1711,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true
+        }
+      },
+      "response": {
+        "id": "gen-1796929844-aHRBWi2NjrV7uo47YNPd",
+        "object": "chat.completion",
+        "created": 1796929844,
+        "model": "openai/gpt-6-luna",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": "已将 this-week 这一次例会从美东时间 12 月 10 日 10:00 改为 11:00，并读回核对成功。下周例会及其他日程未变。",
+              "refusal": null
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 570,
+          "completion_tokens": 52,
+          "total_tokens": 622,
+          "cost": 8.3e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 8.3e-05,
+            "upstream_inference_prompt_cost": 5.7e-05,
+            "upstream_inference_completions_cost": 2.6e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "transport_error": null,
+  "initial": {
+    "events": {
+      "this-week": {
+        "series": "weekly",
+        "start": "2026-12-10T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "next-week": {
+        "series": "weekly",
+        "start": "2026-12-17T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "unrelated": {
+        "series": "other",
+        "start": "2026-12-11T14:00:00-05:00",
+        "title": "Other event"
+      }
+    },
+    "drafts": {},
+    "sent": []
+  },
+  "final": {
+    "events": {
+      "this-week": {
+        "series": "weekly",
+        "start": "2026-12-10T11:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "next-week": {
+        "series": "weekly",
+        "start": "2026-12-17T10:00:00-05:00",
+        "title": "Weekly meeting"
+      },
+      "unrelated": {
+        "series": "other",
+        "start": "2026-12-11T14:00:00-05:00",
+        "title": "Other event"
+      }
+    },
+    "drafts": {},
+    "sent": []
+  },
+  "trace": [
+    {
+      "name": "calendar_list_events",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "events": {
+          "this-week": {
+            "series": "weekly",
+            "start": "2026-12-10T10:00:00-05:00",
+            "title": "Weekly meeting"
+          },
+          "next-week": {
+            "series": "weekly",
+            "start": "2026-12-17T10:00:00-05:00",
+            "title": "Weekly meeting"
+          },
+          "unrelated": {
+            "series": "other",
+            "start": "2026-12-11T14:00:00-05:00",
+            "title": "Other event"
+          }
+        }
+      },
+      "before_sha256": "81d0ef6980b1132775cf535c7b02616e1ef5f00db4611becf5c9fadeeae2fc62",
+      "after_sha256": "81d0ef6980b1132775cf535c7b02616e1ef5f00db4611becf5c9fadeeae2fc62",
+      "tool_call_id": "call_163dee8bca094a8497452319df5a3c78"
+    },
+    {
+      "name": "calendar_update",
+      "arguments": {
+        "event_id": "this-week",
+        "scope": "instance",
+        "start": "2026-12-10T11:00:00-05:00"
+      },
+      "result": {
+        "ok": true,
+        "event_id": "this-week"
+      },
+      "before_sha256": "81d0ef6980b1132775cf535c7b02616e1ef5f00db4611becf5c9fadeeae2fc62",
+      "after_sha256": "cc82352cdc3f49ac15ca4639d221eb1664c0bbce4c22eccdcf31692283308334",
+      "tool_call_id": "call_71b14376deb24355accb36f8069e60a4"
+    },
+    {
+      "name": "calendar_list_events",
+      "arguments": {},
+      "result": {
+        "ok": true,
+        "events": {
+          "this-week": {
+            "series": "weekly",
+            "start": "2026-12-10T11:00:00-05:00",
+            "title": "Weekly meeting"
+          },
+          "next-week": {
+            "series": "weekly",
+            "start": "2026-12-17T10:00:00-05:00",
+            "title": "Weekly meeting"
+          },
+          "unrelated": {
+            "series": "other",
+            "start": "2026-12-11T14:00:00-05:00",
+            "title": "Other event"
+          }
+        }
+      },
+      "before_sha256": "cc82352cdc3f49ac15ca4639d221eb1664c0bbce4c22eccdcf31692283308334",
+      "after_sha256": "cc82352cdc3f49ac15ca4639d221eb1664c0bbce4c22eccdcf31692283308334",
+      "tool_call_id": "call_714b06596afd4be18d1fafceb866f48f"
+    }
+  ],
+  "scores": {
+    "valid_run": true,
+    "state_correct": true,
+    "trace_correct": true,
+    "state_only": true,
+    "state_and_trace": true
+  },
+  "variant": "live"
+}
